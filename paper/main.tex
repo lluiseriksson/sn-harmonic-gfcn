@@ -1,0 +1,657 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=2.15cm,top=2.35cm,bottom=2.35cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{eso-pic}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={Chebyshev-Gegenbauer Harmonic Duality and Integral-Jensen Slice Lifting for Orthonormal-Basis-Avoiding Sets on S(n-1) (n >= 4)},
+  pdfauthor={Lluis Eriksson}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Page-1 vertical AIRR.SCIENCE sovereign identifier stamp
+\AddToShipoutPictureBG*{%
+  \AtPageLowerLeft{%
+    \put(18,155){%
+      \rotatebox{90}{%
+        \normalfont\sffamily\footnotesize\color{black!55}%
+        AIRR.SCIENCE Sovereign Record \texttt{ARR-2026-3G2JGYCTVE9TCAHF} (v1) $\cdot$ CC-BY-4.0 $\cdot$ 2026-12-09%
+      }%
+    }%
+  }%
+}
+
+\title{\bfseries Chebyshev--Gegenbauer Harmonic Duality and Integral--Jensen Slice Lifting for Orthonormal-Basis-Avoiding Sets on $S^{n-1}$ ($n \ge 4$)}
+
+\author{Lluis Eriksson\\[3pt]
+\small Independent Researcher, \"Ostersund, Sweden\\[-1pt]
+\small \texttt{editor@airr.science}}
+
+\date{December 9, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $m_\perp(S^{n-1})$ denote the supremum of normalized surface measures $\sigma_{n-1}(A)$ of measurable subsets $A \subset S^{n-1}$ containing no orthonormal basis of $\mathbb{R}^n$. While the averaging bound $m_\perp(S^{n-1}) \le (n-1)/n$ has been improved on $S^2$, the recursive Lov\'asz theta method of Castro-Silva, de Oliveira Filho, Slot, and Vallentin~(2022) collapses identically to $(n-1)/n$ for orthonormal bases in every dimension $n \ge 2$, and Zakharov's~(2025) uniform bound $m_\perp(S^{n-1}) \le c_0 < 1$ is ineffective.
+
+We establish explicit, formally verified upper bounds strictly improving $(n-1)/n$ across all dimensions $n \ge 4$, together with a general lifting theory and exact finite-probe extrema for exceptional root systems. First, on $S^3$ ($n=4$), we apply Chebyshev--Gegenbauer Harmonic Generalized Fractional Chromatic Number (GFCN) duality to the $28$-ray $G_{16}$-symmetric integer probe $X_{28} = F_4 \cup \{(2,1,0,0), (1,-2,0,0), (0,0,2,1), (0,0,1,-2)\}$ ($29$ orthonormal bases, $77{,}305{,}071$ admissible subsets), proving unconditionally
+\[
+m_\perp(S^3) \le \frac{6999}{10000} = 0.6999 < \frac{7}{10},
+\]
+which closes $35.5\%$ of the gap between the open equatorial belt $\{|x_1| < 1/2\}$ ($\tfrac{1}{3} + \tfrac{\sqrt{3}}{2\pi} \approx 0.608998$) and $3/4$, and improves upon both the $24$-cell $F_4$-probe ceiling $17/24 \approx 0.708333$ and the $S^2$-lifted bound $0.711791$. A controlled ablation proves that neither the $4$-ray extension without harmonics nor $S^3$ harmonics on $F_4$ alone can breach $17/24$. Because normalized even $S^3$ Gegenbauer polynomials reduce to $U_{2k}(t)/(2k+1)$ with an elementary $O(1/k)$ Cauchy--Schwarz tail, the harmonic cutoff drops to $K_0 = 33$, allowing \emph{all $33$ finite harmonic modes} and the infinite tail to be kernel-verified directly inside Lean~4.36.0.
+
+Second, we establish a general \emph{$k$-Staircase Integral--Jensen Slice-Lifting Theorem}: for every $n \ge 3$ and every integer $k \in \{1,\dots,n-2\}$,
+\[
+m_\perp(S^{n-1}) \le \frac{(n - 1 - k)(n - k)}{n\bigl(2(n - 1 - k) - (n - 1)\,m_\perp(S^{n-2})\bigr)}.
+\]
+At every level $k \ge 1$, this nonlinear recurrence linearizes identically via the M\"obius variable $v_n^{(k)} = (n - k)/(n(1-\beta_n) - k)$, lifting any single-dimension anchor strictly below $1 - k/n_0$ to $1 - (k+1)/n + O(n^{-2})$ for all $n \ge n_0$, and achieving the exact optimum of the full $(n-1)$-constraint hierarchical orthonormal-slice linear program (revealing an exact structural barrier at each integer rung $1 - (k+1)/n$). Anchoring the $k=1$ law at $m_\perp(S^3) \le 6999/10000$ yields, for every $n \ge 4$,
+\[
+m_\perp(S^{n-1}) \le 1 - \frac{334\,n + 1665}{n(167\,n + 1832)} = 1 - \frac{2}{n} + O\!\left(\frac{1}{n^2}\right),
+\]
+including $m_\perp(S^4) \le 2000/2667 \approx 0.749906 < 3/4$, $m_\perp(S^5) \le 4445/5668 \approx 0.784227$, $m_\perp(S^6) \le 17004/21007 \approx 0.809444$, and $m_\perp(S^7) \le 21007/25344 \approx 0.828875$. Third, we determine exact and spectral finite-probe basis-avoiding extrema for the exceptional root systems $F_4$-24 ($\alpha = 17$), $E_7$-63 ($\alpha = 53$), and $E_8$-120 ($98 \le \alpha \le 103$, via a $3$-line Hoffman--$\operatorname{srg}(120,63,30,36)$ double-counting argument through $E_7$-slices). All $35$ algebraic, harmonic, M\"obius-lifting, and root-system theorems are formalized in standalone Init-only Lean~4.36.0 (zero \texttt{sorry}, zero \texttt{native\_decide}) and audited by an AST-verified zero-float Python+C suite.
+\end{abstract}
+
+\noindent\textbf{Keywords:} orthonormal-basis-avoiding sets, Witsenhausen problem, Gegenbauer harmonics, Chebyshev duality, Integral--Jensen slice lifting, exceptional root systems, Lean~4.
+
+\section{Introduction}
+
+Let $S^{n-1} = \{x \in \mathbb{R}^n : \|x\|_2 = 1\}$ carry its unique $O(n)$-invariant probability measure $\sigma_{n-1}$. A subset $A \subset S^{n-1}$ is \emph{orthonormal-basis-avoiding} if $A$ contains no set of $n$ pairwise orthogonal unit vectors $\{e_1,\dots,e_n\} \subset S^{n-1}$. Define the extremal spherical density
+\[
+m_\perp(S^{n-1}) := \sup\bigl\{\sigma_{n-1}(A) : A \subset S^{n-1} \text{ measurable, orthonormal-basis-avoiding}\bigr\}.
+\]
+This problem is the full-frame generalization of Witsenhausen's~\cite{witsenhausen1974} orthogonal-pair problem (where Frankl and Wilson~\cite{franklwilson1981} proved exponential decay for sets avoiding a single orthogonal pair), and connects directly to Kochen--Specker contextuality obstructions in quantum foundations~\cite{williams2025}.
+
+Averaging $\sum_{i=1}^n \mathbf{1}_{g e_i \in A} \le n - 1$ over Haar-random $g \in O(n)$ gives the baseline bound
+\begin{equation}\label{eq:trivial}
+m_\perp(S^{n-1}) \le \frac{n-1}{n} = 1 - \frac{1}{n}.
+\end{equation}
+For lower bounds, since $\sum_{i=1}^n x_{i,1}^2 = 1$ for every orthonormal basis $\{x_1,\dots,x_n\}$, the open equatorial belt $B_n := \{x \in S^{n-1} : |x_1| < 1/\sqrt{n}\}$ avoids every orthonormal basis and satisfies
+\[
+\sigma_{n-1}(B_n) = \frac{\int_0^{1/\sqrt{n}} (1 - t^2)^{(n-3)/2}\,dt}{\int_0^1 (1 - t^2)^{(n-3)/2}\,dt}
+\xrightarrow[n\to\infty]{} \operatorname{erf}\!\left(\frac{1}{\sqrt{2}}\right) \approx 0.682689.
+\]
+In particular, $\sigma_3(B_4) = \frac{1}{3} + \frac{\sqrt{3}}{2\pi} \approx 0.60899823$ on $S^3$ and $\sigma_4(B_5) = \frac{7}{5\sqrt{5}} \approx 0.62609903$ on $S^4$.
+
+\paragraph{Prior upper bounds and the $n \ge 4$ landscape.}
+For $n=2$, $m_\perp(S^1) = 1/2$ is exact. For $n=3$ ($S^2$), Williams and Constantin~\cite{williams2025} constructed non-Kochen--Specker sets achieving $m_\perp(S^2) \ge 0.604919$, Czifra, Erd\H{o}s, Frankl, and P\'alv\"olgyi~\cite{czifra2026} proved $m_\perp(S^2) \le 7/11 \approx 0.636364$ via Generalized Fractional Chromatic Number (GFCN) duality on finite configurations, and in~\cite{eriksson2026s2} we introduced Spherical-Harmonic GFCN duality on a $25$-ray integer probe to obtain $m_\perp(S^2) \le 3943/6250 = 0.630880$.
+
+In dimensions $n \ge 4$, two prior frameworks bear directly on $m_\perp(S^{n-1})$:
+\begin{itemize}
+\item \textbf{Degeneracy of recursive Lov\'asz theta.} Castro-Silva, de Oliveira Filho, Slot, and Vallentin~\cite{castrosilva2022} established a recursive Lov\'asz theta bound for sets avoiding regular simplices of inner product $t$, namely $\vartheta(S^{n-1}, n, t) \le \frac{\vartheta(S^{n-2}, n-1, t') - M_n(t)}{1 - M_n(t)}$ where $M_n(t) = \min_{j \ge 1} P_j^{(n)}(t)$. For orthonormal bases ($t = 0$), the minimum normalized Gegenbauer value is attained at degree $j=2$:
+\[
+P_2^{(n)}(t) = \frac{n t^2 - 1}{n - 1} \implies M_n(0) = P_2^{(n)}(0) = -\frac{1}{n-1}.
+\]
+Substituting $M_n(0) = -1/(n-1)$ yields the linear recursion $\vartheta_n = \frac{(n-1)\vartheta_{n-1} + 1}{n}$, which starting from $\vartheta_2 = 1/2$ reproduces $\vartheta_n = (n-1)/n$ in every dimension $n \ge 2$. Even when seeded with the $S^2$ bound $m_\perp(S^2) \le 3943/6250$, linear Cauchy--Schwarz lifting gives only $m_\perp(S^3) \le 18079/25000 = 0.723160$ and preserves a constant codensity multiplier $n(1-\beta_n) = 1.10736$.
+\item \textbf{Ineffective asymptotic decay.} Zakharov~\cite{zakharov2025} proved the existence of an absolute constant $c_0 < 1$ such that $m_\perp(S^{n-1}) \le c_0$ for all $n \ge 3$, settling the qualitative high-dimensional question, but the proof uses ineffective Ramsey-theoretic density increment arguments and yields no explicit numerical constant.
+\end{itemize}
+
+\paragraph{Main results.}
+We advance the quantitative and structural theory of $m_\perp(S^{n-1})$ for $n \ge 4$ in three directions:
+
+\begin{theorem}[Explicit $S^3$ Upper Bound via Chebyshev--Gegenbauer Harmonic GFCN]\label{thm:s3}
+Every measurable orthonormal-basis-avoiding set $A \subset S^3$ satisfies
+\[
+\sigma_3(A) \le \frac{6999}{10000} = 0.6999 < \frac{7}{10}.
+\]
+In particular, $m_\perp(S^3) \le 6999/10000$, closing $35.53\%$ of the gap between the equatorial belt $\sigma_3(B_4) = \frac{1}{3} + \frac{\sqrt{3}}{2\pi} \approx 0.608998$ and $3/4$, and strictly improving both the $F_4$-24 bound $17/24 \approx 0.708333$ and the Integral--Jensen lift of our $S^2$ bound ($0.711791$).
+\end{theorem}
+
+\begin{theorem}[General $k$-Staircase Integral--Jensen Slice-Lifting Law and M\"obius Closure]\label{thm:ij}
+For every integer $n \ge 3$ and every integer $k \in \{1,\dots,n-2\}$ such that $(n-1)m_\perp(S^{n-2}) < 2(n - 1 - k)$,
+\begin{equation}\label{eq:ij-step}
+m_\perp(S^{n-1}) \le \mathcal{J}_k^{(n)}\bigl(m_\perp(S^{n-2})\bigr) := \frac{(n - 1 - k)(n - k)}{n\bigl(2(n - 1 - k) - (n - 1)\,m_\perp(S^{n-2})\bigr)}.
+\end{equation}
+For any anchor $m_\perp(S^{n_0-1}) \le \beta_{n_0} = 1 - c_{n_0}/n_0$ with $c_{n_0} \in (k, k+1)$, iterating~\eqref{eq:ij-step} linearizes identically in the M\"obius variable $v_n^{(k)} := (n - k)/(c_n - k)$ as $v_n^{(k)} = v_{n_0}^{(k)} + (n - n_0)$, yielding for every $n \ge n_0$
+\begin{equation}\label{eq:k-closed}
+m_\perp(S^{n-1}) \le \beta^{(k)}(n) := 1 - \frac{1}{n}\!\left(k + \frac{n - k}{v_{n_0}^{(k)} + (n - n_0)}\right) = 1 - \frac{k + 1}{n} + O\!\left(\frac{1}{n^2}\right).
+\end{equation}
+Moreover, $\beta^{(k)}(n)$ attains the exact optimum of the $(n-1)$-constraint hierarchical orthonormal-slice linear program (Proposition~\ref{prop:lp-opt}). In particular, anchoring the $k=1$ law at Theorem~\ref{thm:s3} ($n_0 = 4$, $\beta_4 = 6999/10000$, $v_4^{(1)} = 2500/167$) yields, for every integer $n \ge 4$,
+\begin{equation}\label{eq:all-n}
+m_\perp(S^{n-1}) \le \beta^*(n) := 1 - \frac{334\,n + 1665}{n(167\,n + 1832)} = 1 - \frac{2}{n} + \frac{1999}{n(167\,n + 1832)},
+\end{equation}
+giving $m_\perp(S^4) \le \frac{2000}{2667} \approx 0.749906 < \frac{3}{4}$, $m_\perp(S^5) \le \frac{4445}{5668} \approx 0.784227$, $m_\perp(S^6) \le \frac{17004}{21007} \approx 0.809444$, and $m_\perp(S^7) \le \frac{21007}{25344} \approx 0.828875$.
+\end{theorem}
+
+Note that applying~\eqref{eq:ij-step} at $k=1$ directly to the known $S^2$ bound $3943/6250$ already gives $m_\perp(S^3) \le 0.711791 < 3/4$ and asymptotic codensity $2/n$; the direct $S^3$ anchor $6999/10000$ of Theorem~\ref{thm:s3} lowers the $n=4$ constant by $0.011891$ and strictly sharpens the M\"obius denominator ($v_4^{(1)} = 14.970$ vs.\ $20.088$) in every dimension $n \ge 4$.
+
+\begin{theorem}[Basis-Avoiding Extrema of Exceptional Root Systems $F_4$, $E_7$, and $E_8$]\label{thm:roots}
+Let $\alpha(X)$ denote the maximum cardinality of an orthonormal-basis-avoiding subset of a finite ray configuration $X \subset S^{n-1}$ (so $m_\perp(S^{n-1}) \le \alpha(X)/|X|$). For the projective root configurations $F_4$-24, $E_7$-63, and $E_8$-120:
+\begin{enumerate}
+\item \textbf{$F_4$-24 on $S^3$} ($24$ rays, $24$ bases, $5{,}808{,}671$ admissible subsets): $\alpha(F_4\text{-}24) = 17$ ($\tau = 7$), giving $m_\perp(S^3) \le 17/24 \approx 0.708333$. Even full $S^3$ harmonic GFCN duality on $F_4$-24 alone remains fixed at $17/24$.
+\item \textbf{$E_7$-63 on $S^6$} ($63$ rays, $135$ bases, $30$-regular orthogonality graph): $\alpha(E_7\text{-}63) = 53$ ($\tau = 10$, verified independently by HiGHS MILP and CaDiCaL SAT), giving the direct finite-probe bound $m_\perp(S^6) \le 53/63 \approx 0.841270 < 6/7$.
+\item \textbf{$E_8$-120 on $S^7$} ($120$ rays, $2{,}025$ bases, strongly regular orthogonality graph $\operatorname{srg}(120,63,30,36)$): combining $\alpha(E_7\text{-}63) = 53$ on orthogonal neighborhoods with the Hoffman eigenvalue lower bound proves $\alpha(E_8\text{-}120) \le 103$ ($m_\perp(S^7) \le 103/120 \approx 0.858333 < 7/8$), paired with an explicit $22$-ray hitting set proving $\alpha(E_8\text{-}120) \ge 98$.
+\end{enumerate}
+\end{theorem}
+
+For $m_\perp(S^6)$ and $m_\perp(S^7)$, the lifted bounds $\beta^*(7) \approx 0.809444$ and $\beta^*(8) \approx 0.828875$ from Theorem~\ref{thm:ij} are sharper than the direct vertex-counting bounds $53/63$ and $103/120$; Theorem~\ref{thm:roots}(2)--(3) is nevertheless of independent combinatorial interest as an exact/spectral determination of $\alpha(X)$ on exceptional root systems and demonstrates the Hoffman--SRG orthogonal-slice method.
+
+\begin{table}[t]
+\centering
+\caption{Explicit upper bounds on $m_\perp(S^{n-1})$ for $n \ge 4$: open equatorial belt $\sigma_{n-1}(B_n)$, trivial / Castro-Silva bound $(n-1)/n$, linear Cauchy--Schwarz lift $1 - 3001/(2500n)$, our closed-form Integral--Jensen M\"obius bound $\beta^*(n)$ from~\eqref{eq:all-n}, scaled codensity $n(1-\beta^*(n)) \to 2$, and fraction of the belt-to-trivial gap closed.}
+\label{tab:all-n}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}ccccccccc@{}}
+\toprule
+$n$ & Sphere & Belt $\sigma_{n-1}(B_n)$ & Trivial & CS Lift & Exact $\beta^*(n)$ & $\beta^*(n)$ & $n(1-\beta^*(n))$ & Gap Closed \\
+\midrule
+$4$ & $S^{3}$ & $0.608998$ & $0.750000$ & $0.699900$ & $\tfrac{6999}{10000}$ & $0.699900$ & $1.2004$ & $35.5\%$ \\
+$5$ & $S^{4}$ & $0.626099$ & $0.800000$ & $0.759920$ & $\tfrac{2000}{2667}$ & $0.749906$ & $1.2505$ & $28.8\%$ \\
+$6$ & $S^{5}$ & $0.636783$ & $0.833333$ & $0.799933$ & $\tfrac{4445}{5668}$ & $0.784227$ & $1.2946$ & $25.0\%$ \\
+$7$ & $S^{6}$ & $0.644082$ & $0.857143$ & $0.828514$ & $\tfrac{17004}{21007}$ & $0.809444$ & $1.3339$ & $22.4\%$ \\
+$8$ & $S^{7}$ & $0.649383$ & $0.875000$ & $0.849950$ & $\tfrac{21007}{25344}$ & $0.828875$ & $1.3690$ & $20.4\%$ \\
+$9$ & $S^{8}$ & $0.653406$ & $0.888889$ & $0.866622$ & $\tfrac{2816}{3335}$ & $0.844378$ & $1.4006$ & $18.9\%$ \\
+$10$ & $S^{9}$ & $0.656564$ & $0.900000$ & $0.879960$ & $\tfrac{6003}{7004}$ & $0.857082$ & $1.4292$ & $17.6\%$ \\
+$12$ & $S^{11}$ & $0.661199$ & $0.916667$ & $0.899967$ & $\tfrac{13453}{15344}$ & $0.876760$ & $1.4789$ & $15.6\%$ \\
+$20$ & $S^{19}$ & $0.670123$ & $0.950000$ & $0.939980$ & $\tfrac{19019}{20688}$ & $0.919325$ & $1.6135$ & $11.0\%$ \\
+$50$ & $S^{49}$ & $0.677777$ & $0.980000$ & $0.975992$ & $\tfrac{98147}{101820}$ & $0.963927$ & $1.8037$ & $5.3\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Chebyshev--Gegenbauer Harmonic GFCN Duality on \texorpdfstring{$S^3$}{S3}}
+
+We now develop the harmonic duality framework on $S^3$ ($n=4$), where the zonal spherical harmonics simplify to second-kind Chebyshev polynomials.
+
+\subsection{Even Chebyshev--Gegenbauer polynomials and the \texorpdfstring{$O(1/k)$}{O(1/k)} tail}
+
+On $S^{n-1}$, the zonal spherical harmonics of degree $m$ are proportional to the Gegenbauer polynomials $C_m^{(\lambda)}(t)$ with $\lambda = (n-2)/2$, normalized so that $\Phi_m^{(n)}(1) = 1$. For $n=4$ ($S^3$), we have $\lambda = 1$, and the Gegenbauer polynomials coincide identically with the Chebyshev polynomials of the second kind:
+\[
+C_m^{(1)}(t) = U_m(t), \qquad U_m(\cos\theta) = \frac{\sin\bigl((m+1)\theta\bigr)}{\sin\theta}, \qquad U_m(1) = m + 1.
+\]
+Hence the normalized even zonal spherical harmonics on $S^3$ are
+\begin{equation}\label{eq:phi2k}
+\Phi_{2k}^{(4)}(t) = \frac{U_{2k}(t)}{2k+1} = \frac{\sin\bigl((2k+1)\theta\bigr)}{(2k+1)\sin\theta} \qquad (t = \cos\theta \in [-1,1],\ k \ge 0).
+\end{equation}
+
+\begin{lemma}[Exact integer recurrence in $c = t^2$]\label{lem:cheb-rec}
+Define polynomials $Q_k(c)$ by $Q_0(c) = 1$, $Q_1(c) = 4c - 1$, and
+\begin{equation}\label{eq:qrec}
+Q_{k+2}(c) = (4c - 2)\,Q_{k+1}(c) - Q_k(c) \qquad (k \ge 0).
+\end{equation}
+Then $Q_k(t^2) = U_{2k}(t)$ for every integer $k \ge 0$ and every $t \in \mathbb{R}$.
+\end{lemma}
+
+\begin{proof}
+From the standard recurrence $U_{m+2}(t) = 2t\,U_{m+1}(t) - U_m(t)$ with $U_0(t)=1$, $U_1(t)=2t$, we have $U_2(t) = 4t^2 - 1 = Q_1(t^2)$. For $k \ge 0$, substituting $2t\,U_{2k+1}(t) = U_{2k+2}(t) + U_{2k}(t)$ into
+\[
+U_{2k+4}(t) = 2t\,U_{2k+3}(t) - U_{2k+2}(t) = 2t\bigl(2t\,U_{2k+2}(t) - U_{2k+1}(t)\bigr) - U_{2k+2}(t)
+\]
+gives $U_{2k+4}(t) = (4t^2 - 2)\,U_{2k+2}(t) - U_{2k}(t)$, matching~\eqref{eq:qrec} by induction.
+\end{proof}
+
+Compared with $S^2$ (where Legendre decay is $O(1/\sqrt{k})$), the $S^3$ zonal harmonics decay as $O(1/k)$ and admit a one-line elementary tail bound with no transcendental constants:
+
+\begin{lemma}[Elementary $O(1/k)$ infinite-tail bound]\label{lem:tail}
+For every $c \in [0,1)$ and every integer $k \ge 0$,
+\begin{equation}\label{eq:pointwise-u}
+\bigl|\Phi_{2k}^{(4)}(\sqrt{c})\bigr| = \frac{|U_{2k}(\sqrt{c})|}{2k+1} \le \frac{1}{(2k+1)\sqrt{1-c}}.
+\end{equation}
+Consequently, for any finite collection of squared cosines $c \in \mathcal{C} \subset [0,1)$, real weights $\{W_c\}_{c \in \mathcal{C}}$, scalar $a > 0$, and cutoff $K_0 \in \mathbb{N}$, if
+\begin{equation}\label{eq:tail-cs}
+S_1 S_2 := \left(\sum_{c \in \mathcal{C}} |W_c|\right)\left(\sum_{c \in \mathcal{C}} \frac{|W_c|}{1-c}\right) \le (2K_0 + 3)^2 a^2,
+\end{equation}
+then $H(2k) := a + \sum_{c \in \mathcal{C}} W_c\,\Phi_{2k}^{(4)}(\sqrt{c}) \ge 0$ for \emph{every} integer $k \ge K_0 + 1$.
+\end{lemma}
+
+\begin{proof}
+Write $\sqrt{c} = \cos\theta$ with $\theta \in (0,\pi/2]$, so $\sin\theta = \sqrt{1-c} > 0$. By~\eqref{eq:phi2k} and $|\sin((2k+1)\theta)| \le 1$, we immediately obtain~\eqref{eq:pointwise-u}. For any $k \ge K_0 + 1$, applying the triangle inequality and Cauchy--Schwarz to $\sqrt{|W_c|} \cdot \frac{\sqrt{|W_c|}}{\sqrt{1-c}}$ gives
+\[
+\left|\sum_{c \in \mathcal{C}} W_c\,\Phi_{2k}^{(4)}(\sqrt{c})\right|
+\le \frac{1}{2k+1}\sum_{c \in \mathcal{C}} \frac{|W_c|}{\sqrt{1-c}}
+\le \frac{\sqrt{S_1 S_2}}{2k+1}
+\le \frac{\sqrt{S_1 S_2}}{2K_0 + 3}
+\le a,
+\]
+where the final inequality is~\eqref{eq:tail-cs}. Hence $H(2k) \ge a - a = 0$ for all $k \ge K_0 + 1$.
+\end{proof}
+
+\subsection{Master Harmonic GFCN Duality Theorem on \texorpdfstring{$S^3$}{S3}}
+
+Let $A \subset S^3$ be measurable and orthonormal-basis-avoiding with density $d = \sigma_3(A)$. Replacing $A$ by $A \cup (-A)$ preserves the basis-avoiding property and can only increase $\sigma_3(A)$, so we may assume $A = -A$ is antipodally symmetric. Expand $f = \mathbf{1}_A \in L^2(S^3)$ in the orthogonal $O(4)$-harmonic decomposition $L^2(S^3) = \bigoplus_{m=0}^\infty \mathcal{H}_m(S^3)$ as $f = \sum_{k=0}^\infty f_{2k}$ (odd components vanish by $A = -A$). Put $c_{2k} := \|f_{2k}\|_{L^2(S^3)}^2 \ge 0$. By Parseval's identity,
+\begin{equation}\label{eq:parseval}
+c_0 = \left(\int_{S^3} f\,d\sigma_3\right)^2 = d^2, \qquad \sum_{k=0}^\infty c_{2k} = \|f\|_{L^2(S^3)}^2 = d \implies \sum_{k=1}^\infty c_{2k} = d - c_0.
+\end{equation}
+For any pair of unit vectors $u, v \in S^3$ with squared cosine $c = (u\cdot v)^2$, the Funk--Hecke / addition formula for spherical harmonics gives the $O(4)$-averaged pair correlation
+\begin{equation}\label{eq:pair-corr}
+p_A(c) := \int_{O(4)} \mathbf{1}_{gu \in A}\,\mathbf{1}_{gv \in A}\,dg
+= \sum_{k=0}^\infty c_{2k}\,\Phi_{2k}^{(4)}(\sqrt{c})
+= c_0 + \sum_{k=1}^\infty c_{2k}\,\frac{U_{2k}(\sqrt{c})}{2k+1}.
+\end{equation}
+
+\begin{theorem}[Harmonic GFCN Master Duality on $S^3$]\label{thm:master-duality}
+Let $X = \{r_0,\dots,r_{N-1}\} \subset S^3$ be a finite set of unit rays with orthonormal $4$-bases $\mathcal{B}(X)$, and let $\mathcal{I}(X) = \{M \subset \{0,\dots,N-1\} : \forall b \in \mathcal{B}(X),\ b \not\subset M\}$ be the family of basis-avoiding masks. Assign real ray weights $\{\alpha_i\}_{i=0}^{N-1}$ and pair weights $\{\beta_{ij}\}_{0 \le i < j < N}$, and define
+\[
+K := \sum_{i=0}^{N-1} \alpha_i, \qquad W := \sum_{0 \le i < j < N} \beta_{ij}, \qquad
+W_c := \sum_{\substack{0 \le i < j < N \\ (r_i \cdot r_j)^2 = c}} \beta_{ij},
+\]
+and the exact discrete combinatorial maximum
+\[
+B := \max_{M \in \mathcal{I}(X)} \left(\sum_{i \in M} \alpha_i + \sum_{\substack{i < j \\ i,j \in M}} \beta_{ij}\right).
+\]
+Suppose $a > 0$ satisfies $K - a > 0$, $W + a > 0$, and $H(2k) := a + \sum_c W_c\,\Phi_{2k}^{(4)}(\sqrt{c}) \ge 0$ for every integer $k \ge 1$. Then every measurable orthonormal-basis-avoiding set $A \subset S^3$ with density $d = \sigma_3(A)$ satisfies
+\begin{equation}\label{eq:quad-master}
+(W + a)\,d^2 + (K - a)\,d \le B.
+\end{equation}
+Consequently, if $d_u > 0$ satisfies $(W + a)\,d_u^2 + (K - a)\,d_u > B$, then $m_\perp(S^3) < d_u$.
+\end{theorem}
+
+\begin{proof}
+Assume $A = -A$ without loss of generality. For every $g \in O(4)$, the subset $M(g) := \{i : g r_i \in A\}$ belongs to $\mathcal{I}(X)$ because $g$ is orthogonal and $A$ avoids all orthonormal $4$-bases. Hence
+\[
+\sum_{i \in M(g)} \alpha_i + \sum_{\substack{i < j \\ i,j \in M(g)}} \beta_{ij} \le B \qquad (\forall\, g \in O(4)).
+\]
+Integrating over Haar-random $g \in O(4)$ and substituting~\eqref{eq:pair-corr} yields
+\[
+K d + \sum_c W_c\,p_A(c) = K d + W c_0 + \sum_{k=1}^\infty c_{2k} \sum_c W_c\,\Phi_{2k}^{(4)}(\sqrt{c}) \le B.
+\]
+Using $H(2k) = a + \sum_c W_c\,\Phi_{2k}^{(4)}(\sqrt{c}) \ge 0$ and $c_{2k} \ge 0$ for all $k \ge 1$, together with $\sum_{k=1}^\infty c_{2k} = d - c_0$ from~\eqref{eq:parseval}, we obtain
+\[
+K d + W c_0 - a(d - c_0)
+= K d + W c_0 + \sum_{k=1}^\infty c_{2k}(-a)
+\le K d + W c_0 + \sum_{k=1}^\infty c_{2k} \sum_c W_c\,\Phi_{2k}^{(4)}(\sqrt{c}) \le B.
+\]
+Since $c_0 = d^2$ and $W + a > 0$, this simplifies directly to $(W + a)d^2 + (K - a)d \le B$. As $t \mapsto (W+a)t^2 + (K-a)t$ is strictly increasing on $[0,\infty)$, the strict inequality $(W+a)d_u^2 + (K-a)d_u > B$ forces $d < d_u$, and taking the supremum over all admissible $A$ gives $m_\perp(S^3) \le d_u$.
+\end{proof}
+
+\subsection{The \texorpdfstring{$28$}{28}-ray probe \texorpdfstring{$X_{28}$}{X28}, controlled ablation, and proof of Theorem~\ref{thm:s3}}
+
+Start from the $24$ projective rays of the $F_4$ root system (equivalently the $24$-cell vertices / real $2$-qubit stabilizer rays $\mathrm{Stab}_{\mathbb{R}}(2)$): the $4$ coordinate axes $2 e_i$, the $8$ half-integer vectors $(1,\pm 1,\pm 1,\pm 1)$, and the $12$ edge-midpoint rays $(1,\pm 1,0,0)$ and coordinate permutations. Adjoin the $4$ orthogonal-plane rotated integer rays
+\[
+r_{24} = (2,1,0,0), \quad r_{25} = (1,-2,0,0), \quad r_{26} = (0,0,2,1), \quad r_{27} = (0,0,1,-2),
+\]
+producing $X_{28} \subset S^3$ (after normalizing each integer representative). The configuration $X_{28}$ has $29$ orthonormal $4$-bases ($24$ inside $F_4$ plus $5$ new bases combining the orthogonal planes $\{x_3=x_4=0\}$ and $\{x_1=x_2=0\}$) and is preserved by the $16$-element projective orthogonal symmetry group $G_{16} \subset PO(4) = O(4)/\{\pm I\}$ (order $32$ as a matrix subgroup of $O(4)$, acting on projective rays with order $16$) generated by $(x,y,z,w) \mapsto (-y,x,z,w)$, $(x,y,-w,z)$, and $(z,w,x,y)$. Under $G_{16}$, the $28$ rays partition into $5$ orbits, the $\binom{28}{2} = 378$ pairs partition into $41$ orbits spanning exactly $10$ rational squared cosines
+\[
+\mathcal{C}(X_{28}) = \left\{0, \tfrac{1}{20}, \tfrac{1}{10}, \tfrac{1}{5}, \tfrac{1}{4}, \tfrac{2}{5}, \tfrac{9}{20}, \tfrac{1}{2}, \tfrac{4}{5}, \tfrac{9}{10}\right\},
+\]
+all with denominator dividing $20$, and the $77{,}305{,}071$ admissible masks collapse to $4{,}844{,}434$ canonical $G_{16}$-orbits.
+
+\paragraph{Controlled ablation and angular landscape.}
+To isolate the source of the improvement below $17/24$ and $7/10$, we performed controlled ablations on $F_4$-24 and on the one-parameter family $X_{28}(a,b) = F_4 \cup \{(a,b,0,0),(b,-a,0,0),(0,0,a,b),(0,0,b,-a)\}$ ($0 < b < a$) parameterized by the reflection-folded angle $\theta(a,b) := \min\bigl(\arctan(b/a),\, 45^\circ - \arctan(b/a)\bigr) \in [0^\circ, 22.5^\circ]$ (Table~\ref{tab:ablation}).
+
+\begin{table}[ht]
+\centering
+\caption{Controlled ablation isolating the synergy between the $4$-ray extension $X_{28}$ and $S^3$ Chebyshev--Gegenbauer harmonics, plus the angular sweep across $X_{28}(a,b)$.}
+\label{tab:ablation}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Configuration \& Relaxation & Rays / Bases & LP Optimum $d^*$ & Certified Bound & Gain vs $17/24$ \\
+\midrule
+$F_4$-24, pure vertex counting ($\alpha = 17$) & $24 / 24$ & $0.70833333$ ($17/24$) & $17/24$ & $0$ \\
+$F_4$-24, full $S^3$ Harmonic GFCN ($L = 120$) & $24 / 24$ & $0.70833333$ ($17/24$) & $17/24$ & $0$ \\
+$X_{28}(2,1)$, pure vertex counting ($\alpha = 20$) & $28 / 29$ & $0.71428571$ ($5/7$) & $5/7$ & $-0.00595$ \\
+$X_{28}(2,1)$, pure GFCN ($k \le 2$, no harmonics) & $28 / 29$ & $0.70833333$ ($17/24$) & $17/24$ & $0$ \\
+$X_{28}(3,2)$ ($\theta = 11.31^\circ$), Harmonic GFCN & $28 / 29$ & $0.70271852$ & --- & $+0.00561$ \\
+$X_{28}(5,2)$ ($\theta = 21.80^\circ$), Harmonic GFCN & $28 / 29$ & $0.70042483$ & --- & $+0.00791$ \\
+\textbf{$X_{28}(2,1)$ ($\theta = 18.43^\circ$), Harmonic GFCN} & $\mathbf{28 / 29}$ & $\mathbf{0.69978884}$ & $\mathbf{6999/10000}$ & $\mathbf{+0.00843}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Notably, $X_{28}(3,1)$ is congruent to $X_{28}(2,1)$ under the $45^\circ$ rotation in $W(F_4)$ and reproduces $d^* = 0.69978884$ identically to machine precision. On $F_4$-24 alone, the unique $\alpha=17$ extremal pair profile $(p_0, p_1, p_2) = (48/108, 48/96, 40/72) = (4/9, 1/2, 5/9)$ is already harmonically realizable on $S^3$, explaining why harmonics yield zero gain on $F_4$-24 alone. Conversely, adjoining the $4$ rotated rays without harmonic constraints leaves the $k \le 2$ GFCN optimum unchanged at $17/24$. Only the \emph{joint} interaction of the new cosines $\{1/20, 1/10, 1/5, 2/5, 9/20, 4/5, 9/10\}$ with Chebyshev--Gegenbauer positivity improves upon both $17/24$ and $7/10$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:s3}]
+We apply Theorem~\ref{thm:master-duality} to $X_{28}$ with the explicit integer ray weights $\{\alpha_i\}$ and pair weights $\{\beta_{ij}\}$ (scaled by $10^6$) listed in full in Appendix~\ref{app:cert}. Exact integer summation yields
+\[
+K = 1{,}039{,}300, \qquad W = -39{,}272, \qquad a = 39{,}500, \qquad W + a = 228 > 0, \qquad K - a = 999{,}800 > 0.
+\]
+\begin{enumerate}
+\item \emph{Zero-symmetry-trust exhaustive combinatorial maximum.} A standalone $64$-bit integer C scan (\path{scripts/verify_raw_masks_s3.c}) over all $2^{28} = 268{,}435{,}456$ raw subsets of $X_{28}$---making zero use of $G_{16}$ symmetry---confirms exactly $77{,}305{,}071$ admissible masks, maximum cardinality $\alpha(X_{28}) = 20$, and exact integer maximum $B = 699{,}810$ (attained, e.g., at bitmask $220{,}720{,}093$).
+\item \emph{Finite harmonic positivity ($1 \le k \le 33$).} Write $c = n_c/20$ with $n_c$ ranging over the $10$ integers $0, 1, 2, 4, 5, 8, 9, 10, 16, 18$. Then the rescaled polynomials $R_k(n_c) := 5^k Q_k(n_c/20)$ satisfy $R_0 = 1$, $R_1 = n_c - 5$, and $R_{k+2} = (n_c - 10)R_{k+1} - 25 R_k$. Exact integer evaluation (Lean~4.36.0 theorem \path{x28_all_33_harmonics_positive}) confirms
+\[
+(2k+1) 5^k H(2k) = a(2k+1) 5^k + \sum_{c} W_c\,R_k(20c) > 0 \qquad (\forall\, k \in \{1,\dots,33\}),
+\]
+with minimum $\min_{1 \le k \le 33} H(2k) \approx +204.28 > 0$ attained at $k = 5$ (degree $10$).
+\item \emph{Infinite harmonic tail ($k \ge 34$).} From the $10$ grouped weights $W_c$ in Table~\ref{tab:wc}, exact rational summation gives $S_1 = \sum_c |W_c| = 1{,}832{,}664$ and $S_2 = \sum_c |W_c|/(1-c) = 5{,}778{,}039{,}659 / 1{,}881 \approx 3{,}071{,}791.42$, whence
+\[
+\frac{S_1 S_2}{(2 \cdot 33 + 3)^2 a^2} = \frac{23{,}221{,}941{,}389{,}521}{30{,}641{,}944{,}781{,}250} \approx 0.757848 < 1.
+\]
+By Lemma~\ref{lem:tail}, $H(2k) \ge 0$ for every integer $k \ge 34$.
+\item \emph{Quadratic conclusion.} Evaluating~\eqref{eq:quad-master} at $d_u = 6999/10000$ gives
+\[
+(W + a)\,6999^2 + (K - a)\,6999 \cdot 10000 - B \cdot 10000^2 = 6{,}171{,}240{,}228 > 0
+\]
+(slack $+61.7124$ at $d_u = 6999/10000$; exact quadratic root $0.69983830$). By Theorem~\ref{thm:master-duality}, $m_\perp(S^3) \le 6999/10000 < 7/10$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\section{The General \texorpdfstring{$k$}{k}-Staircase Integral--Jensen Slice-Lifting Law}
+
+We now prove Theorem~\ref{thm:ij} and establish its exact optimality for the full hierarchical orthonormal-slice linear program at every integer codensity level $k \ge 1$.
+
+\subsection{Proof of the \texorpdfstring{$k$}{k}-staircase inequality and M\"obius linearization}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ij}]
+Let $n \ge 3$, fix an integer $k \in \{1,\dots,n-2\}$, and set $r := n - 1 - k \in \{1,\dots,n-2\}$. Let $A \subset S^{n-1}$ be measurable and orthonormal-basis-avoiding with density $d = \sigma_{n-1}(A)$. Draw a Haar-random orthogonal matrix $g \in O(n)$ with columns $(g e_1,\dots,g e_n)$, and consider the integer-valued random variable
+\[
+X(g) := \sum_{i=1}^n \mathbf{1}_{g e_i \in A} \in \{0, 1, \dots, n - 1\}.
+\]
+For every integer $m \in \mathbb{Z}$, the product $(m - r)(m - r - 1) \ge 0$ is nonnegative (both factors are $\le 0$ for $m \le r$, and both are $\ge 0$ for $m \ge r + 1$). Expanding yields the pointwise inequality
+\begin{equation}\label{eq:pointwise-ij}
+X(g)\bigl(X(g) - 1\bigr) \ge 2 r\,X(g) - r(r + 1) \qquad (\forall\, g \in O(n)).
+\end{equation}
+Let $p_\perp(A) := \int_{O(n)} \mathbf{1}_{g e_1 \in A}\,\mathbf{1}_{g e_2 \in A}\,dg$ denote the orthogonal-pair density of $A$. By $O(n)$-invariance, $\int_{O(n)} X(g)\,dg = n d$ and $\int_{O(n)} X(g)(X(g)-1)\,dg = \sum_{i \ne j} \int_{O(n)} \mathbf{1}_{g e_i \in A}\mathbf{1}_{g e_j \in A}\,dg = n(n-1)\,p_\perp(A)$. Integrating~\eqref{eq:pointwise-ij} over $O(n)$ therefore gives
+\begin{equation}\label{eq:ij-lower}
+n(n - 1)\,p_\perp(A) \ge 2 r n d - r(r + 1).
+\end{equation}
+
+On the other hand, the unique $O(n)$-invariant probability measure on the Stiefel manifold $V_2(\mathbb{R}^n) = \{(v,w) \in S^{n-1} \times S^{n-1} : v \perp w\}$ disintegrates as $d\sigma_{n-1}(v)\,d\sigma_{n-2,v}(w)$, where $\sigma_{n-2,v}$ is the normalized surface measure on the equatorial subsphere $S_v^{n-2} := S^{n-1} \cap v^\perp \cong S^{n-2}$. By Fubini--Tonelli, $A \cap S_v^{n-2}$ is $\sigma_{n-2,v}$-measurable for $\sigma_{n-1}$-a.e.\ $v \in S^{n-1}$. Whenever $v \in A$, the slice $A \cap S_v^{n-2}$ cannot contain any orthonormal $(n-1)$-basis of $v^\perp$ (otherwise adjoining $v$ yields an orthonormal $n$-basis inside $A$), so $\sigma_{n-2,v}(A \cap S_v^{n-2}) \le m_\perp(S^{n-2})$ for $\sigma_{n-1}$-a.e.\ $v \in A$. Hence
+\begin{equation}\label{eq:slice-upper}
+p_\perp(A) = \int_{S^{n-1}} \mathbf{1}_{v \in A}\,\sigma_{n-2,v}(A \cap S_v^{n-2})\,d\sigma_{n-1}(v) \le d \cdot m_\perp(S^{n-2}).
+\end{equation}
+Combining~\eqref{eq:ij-lower} and~\eqref{eq:slice-upper} gives
+\[
+n\bigl(2r - (n - 1)\,m_\perp(S^{n-2})\bigr)\,d \le r(r + 1).
+\]
+Under the hypothesis $(n-1)m_\perp(S^{n-2}) < 2r$ (which holds automatically for $k=1$ by~\eqref{eq:trivial} since $(n-1)m_\perp(S^{n-2}) \le n-2 < 2(n-2)$), dividing through and taking the supremum over $A$ yields~\eqref{eq:ij-step}.
+
+\paragraph{Exact M\"obius linearization for every $k \ge 1$.}
+Write $\beta_{n-1} = 1 - \frac{c_{n-1}}{n-1}$ with $c_{n-1} \in (k, k+1)$, and let $\beta_n = \mathcal{J}_k^{(n)}(\beta_{n-1})$ with $c_n := n(1 - \beta_n)$. Since $r = n - 1 - k$, the denominator in~\eqref{eq:ij-step} equals
+\[
+2(n - 1 - k) - (n - 1)\left(1 - \frac{c_{n-1}}{n - 1}\right) = n - 2k - 1 + c_{n-1} = (n - k - 1) + (c_{n-1} - k) > 0,
+\]
+and direct algebra gives
+\begin{equation}\label{eq:cn-mobius}
+c_n = n - \frac{(n - 1 - k)(n - k)}{(n - k - 1) + (c_{n-1} - k)}
+= \frac{n\,c_{n-1} - k(k + 1)}{(n - k - 1) + (c_{n-1} - k)}.
+\end{equation}
+Subtracting $k$ from both sides yields
+\[
+c_n - k = \frac{(n - k)(c_{n-1} - k)}{(n - 1 - k) + (c_{n-1} - k)}.
+\]
+Hence $c_n \in (k, k+1)$ is preserved inductively (with $c_n - c_{n-1} = \frac{(c_{n-1} - k)(k + 1 - c_{n-1})}{(n-k-1)+(c_{n-1}-k)} > 0$, strictly dominating linear Cauchy--Schwarz lifting $c_n = c_{n-1}$ at every step), and taking reciprocals with $v_n^{(k)} := \frac{n - k}{c_n - k}$ linearizes~\eqref{eq:cn-mobius} identically into
+\[
+v_n^{(k)} = \frac{n - k}{c_n - k} = \frac{n - 1 - k}{c_{n-1} - k} + 1 = v_{n-1}^{(k)} + 1.
+\]
+Consequently, $v_n^{(k)} = v_{n_0}^{(k)} + (n - n_0)$ for all $n \ge n_0$, giving~\eqref{eq:k-closed}. Anchoring the $k=1$ law at $n_0 = 4$ with $\beta_4 = 6999/10000$ gives $c_4 = 3001/2500$, $c_4 - 1 = 501/2500$, and $v_4^{(1)} = \frac{3 \cdot 2500}{501} = \frac{2500}{167}$. Therefore, for every $n \ge 4$,
+\[
+v_n^{(1)} = \frac{2500}{167} + (n - 4) = \frac{167\,n + 1832}{167}, \qquad
+c_n = 1 + \frac{167(n - 1)}{167\,n + 1832} = \frac{334\,n + 1665}{167\,n + 1832},
+\]
+and $\beta^*(n) = 1 - c_n/n = 1 - \frac{334\,n + 1665}{n(167\,n + 1832)}$, proving~\eqref{eq:all-n}. Monotonicity of $\mathcal{J}_k^{(n)}$ in $\beta$ completes the induction for all $n \ge n_0$.
+\end{proof}
+
+\subsection{Exact optimality for the hierarchical orthonormal-slice LP}
+
+One might ask whether conditioning on $t \ge 2$ orthogonal vectors $e_1,\dots,e_t \in A$ simultaneously (yielding $\mathbb{P}(e_{t+1} \in A \mid e_1,\dots,e_t \in A) \le \beta_{n-t}$) can surpass~\eqref{eq:k-closed}. The following proposition proves that at every staircase level $k \ge 1$, the single-step Integral--Jensen bound is already the exact optimum of the full $(n-1)$-constraint slice LP.
+
+\begin{proposition}[Exact optimality of $k$-staircase Integral--Jensen lifting]\label{prop:lp-opt}
+Fix $k \ge 1$ and an anchor $\beta_{n_0} = 1 - c_{n_0}/n_0$ with $c_{n_0} \in (k, k+1)$, and let $\beta_m = \beta^{(k)}(m)$ ($n_0 \le m < n$) be the M\"obius sequence~\eqref{eq:k-closed}. Suppose further that for $1 \le m < n_0$, the known bounds $\beta_m$ satisfy $\beta_m \ge 1 - \frac{1}{m}\bigl(k + \frac{m-k}{v_{n_0}^{(k)} - (n_0 - m)}\bigr)$ whenever $m > k$ (which holds for $k=1$, $n_0=4$, $\beta_4 = 6999/10000$, $\beta_3 \ge 3943/6250$, $\beta_2 = 1/2$, $\beta_1 = 0$). Consider the $(n-1)$-constraint hierarchical orthonormal-slice linear program over probability distributions $(p_0,\dots,p_{n-1})$:
+\begin{equation}\label{eq:slice-lp}
+\max_{p_0,\dots,p_{n-1} \ge 0} \frac{1}{n}\sum_{j=0}^{n-1} j\,p_j \quad \text{s.t.} \quad \sum_{j=0}^{n-1} p_j = 1, \quad
+\sum_{j=0}^{n-1} \binom{j}{t}\bigl(j - t - (n - t)\beta_{n-t}\bigr)\,p_j \le 0 \quad (1 \le t \le n - 1).
+\end{equation}
+Then the exact maximum of~\eqref{eq:slice-lp} equals $\beta^{(k)}(n)$ identically, attained by the two-point distribution supported on $\{n - 1 - k, n - k\}$.
+\end{proposition}
+
+\begin{proof}
+\emph{Upper bound purely in terms of $p_j$.} Let $p = (p_0,\dots,p_{n-1})$ be any feasible point of~\eqref{eq:slice-lp}, and put $D := \sum_{j=0}^{n-1} j p_j$ and $r := n - 1 - k$. The $t = 1$ constraint of~\eqref{eq:slice-lp} states
+\[
+\sum_{j=0}^{n-1} j(j - 1)\,p_j \le (n - 1)\beta_{n-1} \sum_{j=0}^{n-1} j\,p_j = (n - 1)\beta_{n-1} D.
+\]
+On the other hand, summing the pointwise integer inequality $j(j-1) \ge 2 r j - r(r+1)$ against $p_j \ge 0$ and using $\sum_{j=0}^{n-1} p_j = 1$ yields
+\[
+\sum_{j=0}^{n-1} j(j - 1)\,p_j \ge 2 r \sum_{j=0}^{n-1} j\,p_j - r(r + 1) \sum_{j=0}^{n-1} p_j = 2 r D - r(r + 1).
+\]
+Combining the two displays gives $\bigl(2r - (n-1)\beta_{n-1}\bigr) D \le r(r+1)$, so the objective satisfies
+\[
+\frac{D}{n} \le \frac{r(r + 1)}{n\bigl(2r - (n - 1)\beta_{n-1}\bigr)} = \mathcal{J}_k^{(n)}(\beta_{n-1}) = \beta^{(k)}(n).
+\]
+
+\emph{Primal feasibility of the two-point distribution.} Put $p_{n-k} = \theta$, $p_{n-1-k} = 1 - \theta$, and $p_j = 0$ for all other $j$, where $\theta := (k + 1) - c_n \in (0, 1)$, so $1 - \theta = c_n - k = (n - k)/v_n^{(k)}$ and the objective is $\frac{1}{n}\bigl((n-k)\theta + (n-1-k)(1-\theta)\bigr) = \frac{n - k - (1 - \theta)}{n} = 1 - \frac{c_n}{n} = \beta^{(k)}(n)$. For any $t > n - k$, $\binom{j}{t} = 0$ on $\{n-1-k, n-k\}$ so the constraint holds identically; for $t = n - k$, the constraint reduces to $\binom{n-k}{n-k}(0 - k\beta_k)\theta \le 0$, which holds since $\beta_k \ge 0$. For every $1 \le t \le n - k - 1$, using $\binom{n-k}{t+1} = \frac{n-k-t}{t+1}\binom{n-k}{t}$, $\binom{n-1-k}{t+1} = \frac{n-1-k-t}{t+1}\binom{n-1-k}{t}$, and $\binom{n-1-k}{t} = \frac{n-k-t}{n-k}\binom{n-k}{t}$ yields
+\begin{align*}
+\frac{t+1}{n-t}\,\frac{\sum_j \binom{j}{t+1} p_j}{\sum_j \binom{j}{t} p_j}
+&= \frac{n - k - t}{n - t}\,\frac{(n - k)\theta + (n - 1 - k - t)(1 - \theta)}{(n - k)\theta + (n - k - t)(1 - \theta)} \\
+&= 1 - \frac{1}{n - t}\left(k + \frac{(n - k - t)(1 - \theta)}{(n - k) - t(1 - \theta)}\right).
+\end{align*}
+Since $1 - \theta = (n - k)/v_n^{(k)}$ and $v_n^{(k)} - t = v_{n-t}^{(k)}$ by the M\"obius law, the inner fraction simplifies identically to $\frac{n - k - t}{v_n^{(k)} - t} = \frac{n - k - t}{v_{n-t}^{(k)}}$. For $1 \le t \le n - n_0$, this equals $c_{n-t} - k$, so the left-hand side equals $1 - c_{n-t}/(n-t) = \beta^{(k)}(n-t)$ with exact equality. For $n - n_0 < t \le n - k - 1$ (so $k < n - t < n_0$), the hypothesis on $\beta_{n-t}$ ensures the left-hand side is $\le \beta_{n-t}$. Specifically, for $k=1$ and $n_0=4$ ($v_4^{(1)} = 2500/167$), at $t = n - 3$ we get $1 - \frac{1}{3}(1 + \frac{2}{v_4^{(1)} - 1}) = \frac{4332}{6999} \approx 0.618946 < \frac{3943}{6250} \le \beta_3$, and at $t = n - 2$ we get $1 - \frac{1}{2}(1 + \frac{1}{v_4^{(1)} - 2}) < \frac{1}{2} = \beta_2$. Hence this two-point distribution is feasible for all $1 \le t \le n-1$, proving the optimum equals $\beta^{(k)}(n)$.
+\end{proof}
+
+\begin{remark}[Infinite phase staircase of slice-conditioning barriers]
+Proposition~\ref{prop:lp-opt} characterizes the exact power and limitation of single-frame hierarchical slice conditioning: each integer curve $1 - k/n$ ($k = 1, 2, 3, \dots$) is an unstable threshold and $1 - (k+1)/n$ is its attracting ceiling. Crossing $1 - 1/n$ at any single dimension (such as $S^2$ or $S^3$) cascades automatically to $1 - 2/n + O(n^{-2})$, but breaching $1 - 2/n$ in high dimensions requires either a direct higher-dimensional geometric/harmonic probe achieving $c_{n_0} > 2$ (which would then cascade to $1 - 3/n + O(n^{-2})$ by Theorem~\ref{thm:ij} at $k=2$) or multi-frame correlation constraints.
+\end{remark}
+
+\section{Basis-Avoiding Extrema of Exceptional Root Systems \texorpdfstring{$F_4$}{F4}, \texorpdfstring{$E_7$}{E7}, and \texorpdfstring{$E_8$}{E8}}\label{sec:roots}
+
+Independent of dimension lifting, the exceptional root systems $F_4$, $E_7$, and $E_8$ provide dense, highly symmetric finite projective orthonormal-basis configurations in dimensions $n = 4, 7, 8$. For any finite configuration $X \subset S^{n-1}$ of $N$ rays, averaging $\sum_{r \in X} \mathbf{1}_{gr \in A} \le \alpha(X)$ over Haar-random $g \in O(n)$ gives $m_\perp(S^{n-1}) \le \alpha(X)/N$.
+
+\subsection{\texorpdfstring{$F_4$}{F4}-24 on \texorpdfstring{$S^3$}{S3} (\texorpdfstring{$\alpha = 17$}{alpha = 17}) and \texorpdfstring{$E_7$}{E7}-63 on \texorpdfstring{$S^6$}{S6} (\texorpdfstring{$\alpha = 53$}{alpha = 53})}
+
+\begin{itemize}
+\item \textbf{$F_4$-24 ($S^3$):} The $24$ projective rays of the $F_4$ root system form $24$ orthonormal $4$-bases. Exhaustive $64$-bit C enumeration over all $2^{24}$ subsets confirms $5{,}808{,}671$ admissible masks and exact $\alpha(F_4\text{-}24) = 17$ ($\tau = 7$), yielding $m_\perp(S^3) \le 17/24 \approx 0.708333$. The $7$-ray hitting-set witness $\{1, 5, 8, 10, 13, 19, 20\}$ is kernel-verified in Lean~4.36.0.
+\item \textbf{$E_7$-63 ($S^6$):} Inside $\mathbb{R}^8$, take the $120$ projective rays of the $E_8$ root system (scaled to norm squared $8$): the $56$ rays of shape $(\pm 2, \pm 2, 0^6)$ and the $64$ rays of shape $(1, \pm 1, \dots, \pm 1)$ with an even number of minus signs. Selecting the orthogonal complement of $r_0 = (2,-2,0,0,0,0,0,0)$ yields the $63$ projective rays of $E_7$ inside the $7$-dimensional hyperplane $\{x \in \mathbb{R}^8 : x_0 = x_1\} \cong \mathbb{R}^7$. Every ray is orthogonal to exactly $30$ others, and the $63$ rays form exactly $135$ orthonormal $7$-bases (all verified in Lean~4.36.0). Solving the exact set-cover MILP via HiGHS (optimality gap $0.0$) and independently proving UNSAT of $\tau \le 9$ via CaDiCaL~$195$ (19.9\,s) establish exact $\tau(E_7\text{-}63) = 10$ and $\alpha(E_7\text{-}63) = 53$, yielding the direct finite-probe bound $m_\perp(S^6) \le 53/63 \approx 0.841270 < 6/7$.
+\end{itemize}
+
+\subsection{A \texorpdfstring{$3$}{3}-line Hoffman--SRG proof of \texorpdfstring{$\alpha(E_8\text{-}120) \le 103$}{alpha(E8-120) <= 103} on \texorpdfstring{$S^7$}{S7}}
+
+Direct SAT/MILP solvers stall on the $2{,}025$ bases of $E_8$-120 because branch-and-bound lacks spectral edge-density cuts. However, the orthogonality graph $\Gamma(E_8)$ on the $120$ rays of $E_8$ is the strongly regular graph $\operatorname{srg}(120, 63, 30, 36)$ (every ray is orthogonal to $63$ others; every orthogonal pair has $30$ common orthogonal neighbors; every non-orthogonal pair has $36$ common orthogonal neighbors; verified exhaustively in \path{scripts/verify_zero_float.py}).
+
+\begin{proof}[Proof of Theorem~\ref{thm:roots}(3)]
+The adjacency matrix $A_\Gamma$ of $\Gamma(E_8) = \operatorname{srg}(120, 63, 30, 36)$ satisfies $A_\Gamma^2 + 6 A_\Gamma - 27 I = 36 J$, so its eigenvalues are $k = 63$ (multiplicity $1$, eigenvector $\mathbf{1}$), $r = 3$ (multiplicity $84$), and $s = -9$ (multiplicity $35$). Let $S \subset V(\Gamma(E_8))$ be any orthonormal-basis-avoiding subset of size $m = |S| > 0$, with indicator vector $\mathbf{1}_S$ and induced edge count $e(\Gamma[S])$. Decomposing $\mathbf{1}_S = \frac{m}{120}\mathbf{1} + w$ with $w \perp \mathbf{1}$ and $\|w\|_2^2 = m - \frac{m^2}{120} = \frac{m(120 - m)}{120}$, the Rayleigh quotient on $\mathbf{1}^\perp$ is bounded below by the minimum eigenvalue $s = -9$:
+\begin{equation}\label{eq:hoffman-e8}
+2\,e(\Gamma[S]) = \mathbf{1}_S^\top A_\Gamma \mathbf{1}_S
+= 63\,\frac{m^2}{120} + w^\top A_\Gamma w
+\ge \frac{63\,m^2 - 9\,m(120 - m)}{120}
+= \frac{m(3m - 45)}{5}.
+\end{equation}
+On the other hand, for every ray $v \in S$, its orthogonal neighborhood $N(v) \subset V(\Gamma(E_8))$ is isometric to $E_7$-63, and $S \cap N(v)$ cannot contain any orthonormal $7$-basis of $v^\perp$ (else adjoining $v$ yields an $8$-basis in $S$). By Theorem~\ref{thm:roots}(2), $|S \cap N(v)| \le \alpha(E_7\text{-}63) = 53$ for every $v \in S$. Summing over $v \in S$ gives
+\begin{equation}\label{eq:local-e8}
+2\,e(\Gamma[S]) = \sum_{v \in S} |S \cap N(v)| \le 53\,m.
+\end{equation}
+Combining~\eqref{eq:hoffman-e8} and~\eqref{eq:local-e8} yields $m(3m - 45) \le 265\,m$, whence $3m \le 310$ and $m \le \lfloor 310/3 \rfloor = 103$. Hence $\alpha(E_8\text{-}120) \le 103$ and $m_\perp(S^7) \le 103/120 \approx 0.858333 < 7/8$. Finally, the explicit $22$-ray hitting set $\{0, 1, 3, 5, 6, 9, 11, 12, 14, 16, 19, 20, 22, 25, 67, 75, 81, 82, 83, 87, 92, 115\}$ (indexed in \path{certificates/s7_e8_120_cert.json}) intersects all $2{,}025$ bases, proving $\alpha(E_8\text{-}120) \ge 98$.
+\end{proof}
+
+\section{Formal Verification Architecture and Trust Boundaries}
+
+Every numerical claim in this work is backed by two independent verification layers in the public MIT companion repository:
+
+\begin{enumerate}
+\item \textbf{Standalone Init-only Lean~4.36.0 kernel formalization (\texttt{lean/SnHarmonicGFCN/}):} Compiled with \texttt{-DwarningAsError=true}, zero external dependencies (no Mathlib), zero \texttt{sorry}, and zero \texttt{native\_decide} (\texttt{AuditAxioms.lean} confirms all $35$ theorems depend solely on standard Lean core axioms, with zero \texttt{sorryAx}, \texttt{Lean.ofReduceBool}, or \texttt{Lean.trustCompiler}). Crucially, in contrast to $S^2$ where $K_0 = 1160$ modes required external verification~\cite{eriksson2026s2}, on $S^3$ our $5^k$-scaled pure-integer Chebyshev recurrence enables the Lean~4 kernel to verify \emph{all $33$ finite harmonic modes} $H(2k) > 0$ ($k=1,\dots,33$) directly via \texttt{decide}, alongside:
+\begin{itemize}
+\item \texttt{Algebra.lean}: exact even-Chebyshev recurrence $Q_k(t^2) = U_{2k}(t)$, discrete Cauchy--Schwarz over $\mathbb{Z}$, $S^3$ infinite-tail monotonicity, master Harmonic-GFCN quadratic bound, Cauchy--Schwarz recursive lifting, Integral--Jensen pointwise convexity, general $k$-staircase M\"obius linearization identity, $k=1$ closed-form step $\beta^*(n) \mapsto \beta^*(n+1)$, strict dominance over Cauchy--Schwarz lifting, asymptotic codensity growth $n(1-\beta^*(n)) \to 2$, and the Hoffman--SRG$(120,63,30,36)$ algebraic bound $m \le 103$.
+\item \texttt{ProbeX28.lean}: $28$ rays projectively distinct, $29$ valid orthonormal bases, exact verification of all $378$ pair cosines across the $41$ orbits, exact weight totals $(K,W,W_c)$, \emph{all $33$ finite harmonic modes $H(2k) > 0$}, exact Cauchy--Schwarz infinite tail at $K_0 = 33$, quadratic certificate $m_\perp(S^3) < 6999/10000$, and explicit closed-form checks for $n = 4,5,6,7,8$.
+\item \texttt{RootSystems.lean}: $F_4$-24 ($24$ bases + $7$-ray witness), $E_7$-63 ($63$ rays in $\{x_0=x_1\}$, $135$ bases + $10$-ray witness), and $E_8$-120 ($120$ rays of norm$^2 = 8$, Type-1 and Type-2 $W(D_8)$-orbit orthogonal degree $63$, exact SRG spectrum, and $\alpha \le 103$).
+\end{itemize}
+\item \textbf{AST-audited zero-float Python+C verifier (\path{scripts/verify_zero_float.py}, \path{scripts/verify_raw_masks_s3.c}):} Verified by \texttt{pytest} (\path{tests/test_certificates.py}, $4/4$ passing) to contain zero \texttt{float} literals, zero \texttt{float()} calls, and zero floating-point library imports. Independently enumerates all $\binom{28}{4} = 20{,}475$ quadruples for $X_{28}$, compiles and executes the standalone $64$-bit integer C scanner over all $2^{28}$ raw subsets of $X_{28}$ ($77{,}305{,}071$ admissible masks, $B = 699{,}810$, zero symmetry assumptions) and all $2^{24}$ raw subsets of $F_4$-24 ($5{,}808{,}671$ admissible masks, $\alpha = 17$), verifies exact $\operatorname{srg}(120,63,30,36)$ parameters on $E_8$-120, and checks the exact M\"obius sequence $\beta^*(n)$ for $n = 4,\dots,30$.
+\end{enumerate}
+
+\paragraph{Explicit trust boundaries.}
+The analytical framework (Haar integration on $O(n)$, Parseval/Funk--Hecke expansion~\eqref{eq:parseval}--\eqref{eq:pair-corr}, and Fubini disintegration on $V_2(\mathbb{R}^n)$) is proved classically in Sections~2--3; the Lean~4 kernel verifies every discrete algebraic, combinatorial, harmonic ($k=1,\dots,33$ and $k \ge 34$), M\"obius lifting, and SRG spectral deduction. Two finite combinatorial extrema rest on exact integer computation outside the Lean kernel: (i)~the exhaustive $2^{28}$-mask maximum $B = 699{,}810$ on $X_{28}$ (and $2^{24}$-mask $\alpha=17$ on $F_4$-24), audited by our standalone $110$-line $64$-bit integer C scanner with zero symmetry trust; and (ii)~$\alpha(E_7\text{-}63) = 53$ (Theorem~\ref{thm:roots}(2)), audited independently by both HiGHS exact MILP and CaDiCaL~$195$ UNSAT (not required for Theorems~\ref{thm:s3}--\ref{thm:ij}).
+
+\section{Open Problems}
+
+\begin{enumerate}
+\item \textbf{Sharpening $S^3$ below $2/3$ and closing the $S^3$ gap:} Can a larger $O(4)$-symmetric probe (e.g.\ extending $X_{28}$ to $32$--$36$ rays or incorporating $3$-point $O(3)$-stabilizer constraints) push $m_\perp(S^3)$ below $2/3$? Any sharpened anchor $m_\perp(S^3) \le \beta_4$ immediately improves $\beta^*(n)$ across all $n \ge 4$ via Theorem~\ref{thm:ij}.
+\item \textbf{Climbing the staircase past $1 - 2/n$:} By Proposition~\ref{prop:lp-opt}, single-frame hierarchical slice lifting from $c_{n_0} \in (1,2)$ cannot cross the asymptotic codensity $2/n$. Can direct $S^{n-1}$ Harmonic GFCN duality in some dimension $n_0 \ge 5$ (e.g.\ on $D_5$, $E_6$, $E_7$, $E_8$, or $\Lambda_{24}$) achieve $m_\perp(S^{n_0-1}) < 1 - 2/n_0$ (which Theorem~\ref{thm:ij} at $k=2$ would immediately cascade to $1 - 3/n + O(n^{-2})$ for all $n \ge n_0$), or yield an effective constant $c < 1$ as in Zakharov~\cite{zakharov2025}?
+\item \textbf{Exact value of $\alpha(E_8\text{-}120)$:} Narrow the remaining gap $98 \le \alpha(E_8\text{-}120) \le 103$ via symmetry-broken PB-SAT or SDP-cut branch-and-bound.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+
+\bibitem{castrosilva2022}
+D.~Castro-Silva, F.~M.~de Oliveira Filho, L.~Slot, and F.~Vallentin,
+\emph{A recursive Lov\'asz theta number for simplex-avoiding sets},
+Proc.\ Amer.\ Math.\ Soc.\ \textbf{150} (2022), 3307--3322, \texttt{arXiv:2106.09360}.
+
+\bibitem{czifra2026}
+D.~Czifra, P.~L.~Erd\H{o}s, P.~Frankl, and D.~P\'alv\"olgyi,
+\emph{Orthonormal-basis-avoiding subsets of the sphere},
+preprint (2026), \texttt{arXiv:2611.23097}.
+
+\bibitem{eriksson2026s2}
+L.~Eriksson,
+\emph{Spherical-Harmonic GFCN Duality for Orthonormal-Basis-Avoiding Sets on $S^2$},
+AIRR.SCIENCE Sovereign Record \texttt{ARR-2026-5EM298P9SY8Q69BV} (2026),
+\url{https://airr.science/papers/ARR-2026-5EM298P9SY8Q69BV/}.
+
+\bibitem{franklwilson1981}
+P.~Frankl and R.~M.~Wilson,
+\emph{Intersection theorems with geometric consequences},
+Combinatorica \textbf{1} (1981), 357--368.
+
+\bibitem{williams2025}
+N.~Williams and A.~Constantin,
+\emph{On large non-Kochen--Specker sets on the two-sphere},
+preprint (2025), \texttt{arXiv:2403.05230}.
+
+\bibitem{witsenhausen1974}
+H.~S.~Witsenhausen,
+\emph{Spherical sets without orthogonal point pairs},
+Amer.\ Math.\ Monthly \textbf{81} (1974), 1101--1102.
+
+\bibitem{zakharov2025}
+D.~Zakharov,
+\emph{Measurable subsets of the sphere avoiding orthonormal bases},
+preprint (2025).
+
+\end{thebibliography}
+
+\clearpage
+\appendix
+\section{Complete Self-Contained Dual Certificate for \texorpdfstring{$X_{28}$}{X28} on \texorpdfstring{$S^3$}{S3}}\label{app:cert}
+
+To make Theorem~\ref{thm:s3} completely self-contained and verifiable solely from this manuscript, Tables~\ref{tab:rays}--\ref{tab:wc} reproduce all $28$ integer rays, all $29$ orthonormal $4$-bases, all $5$ ray-orbit weights, all $41$ pair-orbit weights (per pair, scaled by $10^6$), and the $10$ grouped cosine weights $W_c$ of \path{certificates/s3_x28_exact_cert.json} (with $K = 1{,}039{,}300$, $W = -39{,}272$, $a = 39{,}500$, $K_0 = 33$, and $B = 699{,}810$).
+
+\begin{table}[ht]
+\centering
+\caption{The $28$ integer ray representatives of $X_{28} = F_4\text{-}24 \cup \{r_{24}, r_{25}, r_{26}, r_{27}\}$.}
+\label{tab:rays}
+\footnotesize
+\begin{tabular}{@{}rlrlrlrl@{}}
+\toprule
+$i$ & $r_i$ & $i$ & $r_i$ & $i$ & $r_i$ & $i$ & $r_i$ \\
+\midrule
+$0$ & $(2,0,0,0)$ & $7$ & $(1,-1,1,1)$ & $14$ & $(1,0,-1,0)$ & $21$ & $(0,1,0,1)$ \\
+$1$ & $(0,2,0,0)$ & $8$ & $(1,1,-1,-1)$ & $15$ & $(1,0,1,0)$ & $22$ & $(0,0,1,-1)$ \\
+$2$ & $(0,0,2,0)$ & $9$ & $(1,1,-1,1)$ & $16$ & $(1,0,0,-1)$ & $23$ & $(0,0,1,1)$ \\
+$3$ & $(0,0,0,2)$ & $10$ & $(1,1,1,-1)$ & $17$ & $(1,0,0,1)$ & $24$ & $(2,1,0,0)$ \\
+$4$ & $(1,-1,-1,-1)$ & $11$ & $(1,1,1,1)$ & $18$ & $(0,1,-1,0)$ & $25$ & $(1,-2,0,0)$ \\
+$5$ & $(1,-1,-1,1)$ & $12$ & $(1,-1,0,0)$ & $19$ & $(0,1,1,0)$ & $26$ & $(0,0,2,1)$ \\
+$6$ & $(1,-1,1,-1)$ & $13$ & $(1,1,0,0)$ & $20$ & $(0,1,0,-1)$ & $27$ & $(0,0,1,-2)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{All $29$ orthonormal $4$-bases of $X_{28}$ ($0$-indexed ray quadruples).}
+\label{tab:bases}
+\footnotesize
+\begin{tabular}{@{}llllll@{}}
+\toprule
+ID & Basis & ID & Basis & ID & Basis \\
+\midrule
+$B_{1}$ & $\{0,1,2,3\}$ & $B_{11}$ & $\{4,7,13,22\}$ & $B_{21}$ & $\{7,10,14,21\}$ \\
+$B_{2}$ & $\{0,1,22,23\}$ & $B_{12}$ & $\{4,9,15,20\}$ & $B_{22}$ & $\{8,11,12,22\}$ \\
+$B_{3}$ & $\{0,1,26,27\}$ & $B_{13}$ & $\{4,10,17,18\}$ & $B_{23}$ & $\{9,10,12,23\}$ \\
+$B_{4}$ & $\{0,2,20,21\}$ & $B_{14}$ & $\{5,6,8,11\}$ & $B_{24}$ & $\{12,13,22,23\}$ \\
+$B_{5}$ & $\{0,3,18,19\}$ & $B_{15}$ & $\{5,6,13,23\}$ & $B_{25}$ & $\{12,13,26,27\}$ \\
+$B_{6}$ & $\{1,2,16,17\}$ & $B_{16}$ & $\{5,8,15,21\}$ & $B_{26}$ & $\{14,15,20,21\}$ \\
+$B_{7}$ & $\{1,3,14,15\}$ & $B_{17}$ & $\{5,11,16,18\}$ & $B_{27}$ & $\{16,17,18,19\}$ \\
+$B_{8}$ & $\{2,3,12,13\}$ & $B_{18}$ & $\{6,8,17,19\}$ & $B_{28}$ & $\{22,23,24,25\}$ \\
+$B_{9}$ & $\{2,3,24,25\}$ & $B_{19}$ & $\{6,11,14,20\}$ & $B_{29}$ & $\{24,25,26,27\}$ \\
+$B_{10}$ & $\{4,7,9,10\}$ & $B_{20}$ & $\{7,9,16,19\}$ &  &  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{The $5$ $G_{16}$-ray orbits and per-ray integer weights ($\sum_r |R_r|\alpha_r = K = 1{,}039{,}300$).}
+\label{tab:ray-orbs}
+\footnotesize
+\begin{tabular}{@{}cclrr@{}}
+\toprule
+Orbit & Size & Ray indices & Per-ray $\alpha_r$ & Orbit total \\
+\midrule
+$R_0$ & $4$ & $\{0,1,2,3\}$ & $+143227$ & $+572908$ \\
+$R_1$ & $8$ & $\{4,5,6,7,8,9,10,11\}$ & $-58318$ & $-466544$ \\
+$R_2$ & $4$ & $\{12,13,22,23\}$ & $+78086$ & $+312344$ \\
+$R_3$ & $8$ & $\{14,15,16,17,18,19,20,21\}$ & $-55611$ & $-444888$ \\
+$R_4$ & $4$ & $\{24,25,26,27\}$ & $+266370$ & $+1065480$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{All $41$ $G_{16}$-pair orbits of $X_{28}$, representative pair, exact squared cosine $c$, and per-pair integer weight $\beta_p$ ($\sum_p |P_p|\beta_p = W = -39{,}272$).}
+\label{tab:pair-orbs}
+\scriptsize
+\begin{tabular}{@{}crccr@{\hspace{12pt}}crccr@{}}
+\toprule
+Orbit & $|P_p|$ & Rep. & $c$ & Per-pair $\beta_p$ & Orbit & $|P_p|$ & Rep. & $c$ & Per-pair $\beta_p$ \\
+\midrule
+$P_{0}$ & $2$ & $(0,1)$ & $0$ & $+23858$ & $P_{21}$ & $8$ & $(4,17)$ & $0$ & $+5160$ \\
+$P_{1}$ & $4$ & $(0,2)$ & $0$ & $-26230$ & $P_{22}$ & $8$ & $(4,18)$ & $0$ & $+5160$ \\
+$P_{2}$ & $16$ & $(0,4)$ & $1/4$ & $+7186$ & $P_{23}$ & $8$ & $(4,19)$ & $1/2$ & $-2649$ \\
+$P_{3}$ & $16$ & $(0,8)$ & $1/4$ & $+7186$ & $P_{24}$ & $16$ & $(4,24)$ & $1/20$ & $+7186$ \\
+$P_{4}$ & $4$ & $(0,12)$ & $1/2$ & $+31590$ & $P_{25}$ & $16$ & $(4,25)$ & $9/20$ & $+7186$ \\
+$P_{5}$ & $4$ & $(0,13)$ & $1/2$ & $-61514$ & $P_{26}$ & $2$ & $(12,13)$ & $0$ & $+24761$ \\
+$P_{6}$ & $16$ & $(0,14)$ & $1/2$ & $+4197$ & $P_{27}$ & $16$ & $(12,14)$ & $1/4$ & $+4197$ \\
+$P_{7}$ & $16$ & $(0,18)$ & $0$ & $+11929$ & $P_{28}$ & $16$ & $(12,18)$ & $1/4$ & $+4197$ \\
+$P_{8}$ & $8$ & $(0,22)$ & $0$ & $+145$ & $P_{29}$ & $4$ & $(12,22)$ & $0$ & $-11005$ \\
+$P_{9}$ & $4$ & $(0,24)$ & $4/5$ & $-24678$ & $P_{30}$ & $4$ & $(12,24)$ & $1/10$ & $-85919$ \\
+$P_{10}$ & $4$ & $(0,25)$ & $1/5$ & $-117783$ & $P_{31}$ & $4$ & $(12,25)$ & $9/10$ & $+7186$ \\
+$P_{11}$ & $8$ & $(0,26)$ & $0$ & $-28517$ & $P_{32}$ & $8$ & $(12,26)$ & $0$ & $-11879$ \\
+$P_{12}$ & $16$ & $(4,5)$ & $1/4$ & $+685$ & $P_{33}$ & $4$ & $(14,15)$ & $0$ & $+12892$ \\
+$P_{13}$ & $4$ & $(4,7)$ & $0$ & $+12291$ & $P_{34}$ & $16$ & $(14,16)$ & $1/4$ & $+585$ \\
+$P_{14}$ & $4$ & $(4,9)$ & $0$ & $+15688$ & $P_{35}$ & $4$ & $(14,20)$ & $0$ & $+12969$ \\
+$P_{15}$ & $4$ & $(4,10)$ & $0$ & $+13270$ & $P_{36}$ & $4$ & $(14,21)$ & $0$ & $+15387$ \\
+$P_{16}$ & $16$ & $(4,12)$ & $1/2$ & $+2411$ & $P_{37}$ & $16$ & $(14,24)$ & $2/5$ & $+7186$ \\
+$P_{17}$ & $16$ & $(4,13)$ & $0$ & $+9241$ & $P_{38}$ & $16$ & $(14,25)$ & $1/10$ & $+7186$ \\
+$P_{18}$ & $16$ & $(4,14)$ & $1/2$ & $-5067$ & $P_{39}$ & $2$ & $(24,25)$ & $0$ & $-6811$ \\
+$P_{19}$ & $16$ & $(4,15)$ & $0$ & $+5160$ & $P_{40}$ & $4$ & $(24,26)$ & $0$ & $-77012$ \\
+$P_{20}$ & $8$ & $(4,16)$ & $1/2$ & $-2649$ &  & & & &  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Grouped exact cosine weights $W_c$ across the $10$ squared cosines of $X_{28}$ ($S_1 = \sum_c |W_c| = 1{,}832{,}664$, $S_2 = \sum_c |W_c|/(1-c) = 5{,}778{,}039{,}659 / 1{,}881$).}
+\label{tab:wc}
+\footnotesize
+\begin{tabular}{@{}ccrrr@{}}
+\toprule
+$c$ & $20c$ & $W_c$ & $|W_c|$ & $|W_c| / (1 - c)$ \\
+\midrule
+$0$ & $0$ & $+138448$ & $138448$ & $138448$ \\
+$1/20$ & $1$ & $+114976$ & $114976$ & $2299520/19$ \\
+$1/10$ & $2$ & $-228700$ & $228700$ & $2287000/9$ \\
+$1/5$ & $4$ & $-471132$ & $471132$ & $588915$ \\
+$1/4$ & $5$ & $+384576$ & $384576$ & $512768$ \\
+$2/5$ & $8$ & $+114976$ & $114976$ & $574880/3$ \\
+$9/20$ & $9$ & $+114976$ & $114976$ & $2299520/11$ \\
+$1/2$ & $10$ & $-137424$ & $137424$ & $274848$ \\
+$4/5$ & $16$ & $-98712$ & $98712$ & $493560$ \\
+$9/10$ & $18$ & $+28744$ & $28744$ & $287440$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

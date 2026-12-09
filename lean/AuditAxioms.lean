@@ -1,0 +1,37 @@
+import SnHarmonicGFCN
+
+#print axioms SnHarmonicGFCN.chebU_even_recurrence
+#print axioms SnHarmonicGFCN.evenChebQ_eq_chebU
+#print axioms SnHarmonicGFCN.weighted_cs_two
+#print axioms SnHarmonicGFCN.list_cauchy_schwarz
+#print axioms SnHarmonicGFCN.s3_tail_monotonicity
+#print axioms SnHarmonicGFCN.harmonic_gfcn_quadratic_bound
+#print axioms SnHarmonicGFCN.all_n_recursive_lifting
+#print axioms SnHarmonicGFCN.codensity_step_equiv
+#print axioms SnHarmonicGFCN.beats_trivial_all_n
+#print axioms SnHarmonicGFCN.srg_e8_alpha_bound
+#print axioms SnHarmonicGFCN.srg_e8_hoffman_algebra
+#print axioms SnHarmonicGFCN.integral_jensen_pointwise
+#print axioms SnHarmonicGFCN.integral_jensen_step
+#print axioms SnHarmonicGFCN.mobius_closed_form_step
+#print axioms SnHarmonicGFCN.mobius_base_and_dominates_cs
+#print axioms SnHarmonicGFCN.mobius_codensity_growth
+#print axioms SnHarmonicGFCN.general_k_staircase_mobius
+#print axioms SnHarmonicGFCN.ProbeX28.x28_rays_distinct
+#print axioms SnHarmonicGFCN.ProbeX28.x28_bases_valid
+#print axioms SnHarmonicGFCN.ProbeX28.x28_pair_orbits_exact
+#print axioms SnHarmonicGFCN.ProbeX28.x28_weight_totals
+#print axioms SnHarmonicGFCN.ProbeX28.x28_all_33_harmonics_positive
+#print axioms SnHarmonicGFCN.ProbeX28.x28_infinite_tail_certified
+#print axioms SnHarmonicGFCN.ProbeX28.x28_quadratic_certificate_6999
+#print axioms SnHarmonicGFCN.ProbeX28.s3_density_strict_lt_6999
+#print axioms SnHarmonicGFCN.ProbeX28.all_n_ge_4_universal_codensity
+#print axioms SnHarmonicGFCN.ProbeX28.explicit_dimension_bounds
+#print axioms SnHarmonicGFCN.RootSystems.f4_24_bases_and_witness
+#print axioms SnHarmonicGFCN.RootSystems.e7_63_hyperplane
+#print axioms SnHarmonicGFCN.RootSystems.e7_63_bases_and_witness
+#print axioms SnHarmonicGFCN.RootSystems.e8_120_norms
+#print axioms SnHarmonicGFCN.RootSystems.e8_120_type1_rep_deg_63
+#print axioms SnHarmonicGFCN.RootSystems.e8_120_type2_rep_deg_63
+#print axioms SnHarmonicGFCN.RootSystems.e8_srg_spectrum_exact
+#print axioms SnHarmonicGFCN.RootSystems.e8_120_alpha_le_103

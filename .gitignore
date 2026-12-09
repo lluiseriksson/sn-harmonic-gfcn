@@ -1,0 +1,9 @@
+lean/.lake/
+__pycache__/
+.pytest_cache/
+*.aux
+*.log
+*.out
+*.toc
+paper/build.log
+/tmp/

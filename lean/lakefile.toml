@@ -1,0 +1,7 @@
+name = "SnHarmonicGFCN"
+version = "1.0.0"
+defaultTargets = ["SnHarmonicGFCN"]
+
+[[lean_lib]]
+name = "SnHarmonicGFCN"
+moreLeanArgs = ["-DwarningAsError=true"]
